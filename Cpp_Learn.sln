@@ -17,6 +17,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "day3_structure", "day3_stru
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "day4_pointer", "day4_pointer\day4_pointer.vcxproj", "{98CFAA4D-D28C-4A2E-A71F-2C1705E91904}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "day5_cpp", "day5_cpp\day5_cpp.vcxproj", "{B7D30283-1623-4303-8F33-155667C61E9A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -81,6 +83,14 @@ Global
 		{98CFAA4D-D28C-4A2E-A71F-2C1705E91904}.Release|x64.Build.0 = Release|x64
 		{98CFAA4D-D28C-4A2E-A71F-2C1705E91904}.Release|x86.ActiveCfg = Release|Win32
 		{98CFAA4D-D28C-4A2E-A71F-2C1705E91904}.Release|x86.Build.0 = Release|Win32
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Debug|x64.ActiveCfg = Debug|x64
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Debug|x64.Build.0 = Debug|x64
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Debug|x86.ActiveCfg = Debug|Win32
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Debug|x86.Build.0 = Debug|Win32
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Release|x64.ActiveCfg = Release|x64
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Release|x64.Build.0 = Release|x64
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Release|x86.ActiveCfg = Release|Win32
+		{B7D30283-1623-4303-8F33-155667C61E9A}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
