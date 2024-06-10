@@ -28,3 +28,4 @@ void Student::Print()
 {
 	cout << "id : " << id << ", age : " << age << ", class : " << class_num << endl;
 }
+

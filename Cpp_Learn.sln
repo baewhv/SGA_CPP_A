@@ -21,6 +21,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "day5_cpp", "day5_cpp\day5_c
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "day6", "day6\day6.vcxproj", "{B11117C9-7C5E-4AC9-A446-05F7DFBFFC80}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Class", "Class\Class.vcxproj", "{1973F564-4A11-4933-A654-1B4DF3E6CA88}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Day8_DynamicAlocation", "Day8DynamicAlocation\Day8DynamicAlocation.vcxproj", "{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -101,6 +105,22 @@ Global
 		{B11117C9-7C5E-4AC9-A446-05F7DFBFFC80}.Release|x64.Build.0 = Release|x64
 		{B11117C9-7C5E-4AC9-A446-05F7DFBFFC80}.Release|x86.ActiveCfg = Release|Win32
 		{B11117C9-7C5E-4AC9-A446-05F7DFBFFC80}.Release|x86.Build.0 = Release|Win32
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Debug|x64.ActiveCfg = Debug|x64
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Debug|x64.Build.0 = Debug|x64
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Debug|x86.ActiveCfg = Debug|Win32
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Debug|x86.Build.0 = Debug|Win32
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Release|x64.ActiveCfg = Release|x64
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Release|x64.Build.0 = Release|x64
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Release|x86.ActiveCfg = Release|Win32
+		{1973F564-4A11-4933-A654-1B4DF3E6CA88}.Release|x86.Build.0 = Release|Win32
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Debug|x64.ActiveCfg = Debug|x64
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Debug|x64.Build.0 = Debug|x64
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Debug|x86.ActiveCfg = Debug|Win32
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Debug|x86.Build.0 = Debug|Win32
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Release|x64.ActiveCfg = Release|x64
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Release|x64.Build.0 = Release|x64
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Release|x86.ActiveCfg = Release|Win32
+		{D692C58E-9A8D-4317-B29D-B5EC1B536ADC}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -6,9 +6,9 @@ using namespace std;
 int main()
 {
 	Student s, s2(4321, 13, 2);
-	s = s2;
-	Student* ss = new Student();
-	ss->Print();
+	s = std::move(s2);
+
 	s.Print();
-	//s.Print();
+	s2.Print();
+
 }
