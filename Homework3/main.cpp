@@ -37,102 +37,65 @@ Template 프로젝트에서 사용했던 코드(swap 함수)는 일절 사용하
 
 */
 
-//#include<iostream>
-//#include<map>
-//#include"random.h"
-//#include"Framework.h"
-//#include "merge.h"
-//
-//
-//int main()
-//{
-//	map<int, int> notSortedMap = {};
-//	map<int, int> bubblesortedMap = {};
-//	map<int, int> mergesortedMap = {};
-//
-//	for (int i = 0; i < 50; i++)
-//	{
-//		int randNum = GetRandomNum();
-//
-//		notSortedMap.insert({ i,  randNum });
-//		bubblesortedMap.insert({ i, randNum });
-//		mergesortedMap.insert({ i, randNum });
-//	}
-//
-//	for (int i = 0; i < 50 - 1; i++) //2번 알고리즘 항목 중 swap을 이용한 정렬 - bubble sort
-//	{
-//		for (int j = 0; j < 50 - 1 - i; j++)  //n = 50이므로, 이를 2회 이용한 O(n^2)형태의 시간 복잡도를 갖는다.
-//		{
-//			if (bubblesortedMap[j] > bubblesortedMap[j + 1])
-//			{
-//				int a = bubblesortedMap[j];
-//				bubblesortedMap[j] = bubblesortedMap[j + 1];
-//				bubblesortedMap[j + 1] = a;
-//			}
-//		}
-//	}
-//
-//	//O(n log n)형태의 정렬
-//
-//	mergesortedMap = Mergesort(mergesortedMap, mergesortedMap.begin()->first, mergesortedMap.end()->first);
-//
-//	cout << "기본 값 50개 출력" << endl;
-//
-//	for (auto i : notSortedMap)
-//	{
-//		cout << "[ " << i.first << " : " << i.second << " ] ";
-//	}
-//	cout << endl;
-//	cout << "bubble정렬 출력" << endl;
-//
-//	for (auto i : bubblesortedMap)
-//	{
-//		cout << "[ " << i.first << " : " << i.second << " ] ";
-//	}
-//
-//	for (auto i : mergesortedMap)
-//	{
-//		cout << "[ " << i.first << " : " << i.second << " ] ";
-//	}
-//
-//}
+#include<iostream>
+#include<map>
+#include"random.h"
+#include"Framework.h"
+#include "merge.h"
 
-#include <iostream>
-#include <map>
-#include <utility>
-#include <math.h>
-#include <random>
-
-using namespace std;
 
 int main()
 {
-	//난수 생성
-	random_device rd;
-	mt19937_64 gen(rd());
-	uniform_int_distribution<int> random_int(0, 1000);
+	map<int, int> notSortedMap = {};
+	map<int, int> bubblesortedMap = {};
+	map<int, int> mergesortedMap = {};
 
-
-	map<int, int> int_count = {};
-	int endl_count = 0;
-
-	for (int i = 0; i < 50; i++)
+	for (int i = 0; i < 10; i++)
 	{
-		int_count[random_int(gen)]++; // Key값과 value 값 수정을 통해 힙정렬
+		int randNum = GetRandomNum();
+
+		notSortedMap.insert({ i,  randNum });
+		bubblesortedMap.insert({ i, randNum });
+		mergesortedMap.insert({ i, randNum });
 	}
 
-	for (pair<int, int> data : int_count) // 출력
+	for (int i = 0; i < 10 - 1; i++) //2번 알고리즘 항목 중 swap을 이용한 정렬 - bubble sort
 	{
-		for (int i = 0; i < data.second; i++)
+		for (int j = 0; j < 10 - 1 - i; j++)  //n = 50이므로, 이를 2회 이용한 O(n^2)형태의 시간 복잡도를 갖는다.
 		{
-			cout << data.first << " ";
-			endl_count++;
-			if (endl_count >= 10)
+			if (bubblesortedMap[j] > bubblesortedMap[j + 1])
 			{
-				cout << endl;
-				endl_count = 0;
+				int a = bubblesortedMap[j];
+				bubblesortedMap[j] = bubblesortedMap[j + 1];
+				bubblesortedMap[j + 1] = a;
 			}
 		}
-
 	}
+
+	//O(n log n)형태의 정렬
+	int a = mergesortedMap.begin()->first;
+	int b = mergesortedMap.rbegin()->first;
+	mergesortedMap = Mergesort(mergesortedMap, a, b);
+
+	cout << "기본 값 50개 출력" << endl;
+
+	for (auto i : notSortedMap)
+	{
+		cout << "[ " << i.first << " : " << i.second << " ] ";
+	}
+	cout << endl;
+	cout << "bubble정렬 출력" << endl;
+
+	for (auto i : bubblesortedMap)
+	{
+		cout << "[ " << i.first << " : " << i.second << " ] ";
+	}
+	cout << endl;
+	cout << "병합정렬 출력" << endl;
+
+	for (auto i : mergesortedMap)
+	{
+		cout << "[ " << i.first << " : " << i.second << " ] ";
+	}
+
 }

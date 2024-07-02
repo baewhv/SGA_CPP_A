@@ -2,4 +2,4 @@
 #include<random>
 
 
-//int GetRandomNum();
+int GetRandomNum();
