@@ -161,13 +161,84 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             Ellipse(hdc, 300, 400, 400, 500);
             
 
-            MoveToEx(hdc, 500, 500, NULL);
-            LineTo(hdc, 600, 500);
+            MoveToEx(hdc, 500, 500, NULL);  //선이 시작할 포인터를 이동.
+            LineTo(hdc, 600, 500);          //포인터를 기준으로 좌표값만큼 드로잉.
             LineTo(hdc, 520, 580);
             LineTo(hdc, 550, 450);
             LineTo(hdc, 580, 580);
             LineTo(hdc, 500, 500);
             //왼쪽과 위쪽을 0 좌표를 기준으로 하여 얼마나 떨어져있는지 계산.
+
+            HBRUSH myBrush = CreateSolidBrush(RGB(0, 255, 255)); //전경색과 배경색 중 배경색.
+
+            HBRUSH oldBrush = (HBRUSH)SelectObject(hdc, myBrush);  //탬플릿인가보다? 나온것은 HGDIOBJ형으로, 변환해야 한다.
+            //myBrush를 제작하여 selectObject함수를 통해 hdc에 등록.
+            //hdc가 본래 가지고 있던 브리시를 void* 자료형으로 반환받아서 새로만든 oldbrush에 저장.
+
+            //void* : C 계열에서 존재하는 자료형.
+            //이 변수가 가지고 있는 값이 "무엇"의 주소인지는 모르나 주소인것은 확실함.
+            //보이드 포인터를 통해 주소로서 값을 이용하는것은 가능하나 데이터 접근은 불가능.
+            //데이터에 접근하려면 명시적 형변환이 필요.
+
+            Rectangle(hdc, 500, 100, 600, 200);
+            Ellipse(hdc, 500, 200, 600, 300);
+            //브러시를 다시 바꾸기 전까지 계속 적용.
+
+            HPEN myPen = CreatePen(PS_DOT, 2, RGB(128, 0, 255));
+            //HBrush = 면적을 색칠
+            //HPen = 선(테두리)를 칠함.
+            //iStyle = 선의 형태. solid - 직선, dash - 끊어진 실선, dot - 점선, null - 선 없음
+
+            //cWidth = 선을 그릴 땐 점들을 좌표에 이어 찍는 구조로 설정한 너비만큼 두껍게 칠함. 이 값이 2 이상이면 정상적으로 작동하지 않을 수 있다.
+
+            HPEN oldPen = (HPEN)SelectObject(hdc, myPen);
+
+            BeginPath(hdc);
+            //지금부터 선을 통해 그리는 범위를 영역으로 지정함.
+
+            MoveToEx(hdc, 100, 400, NULL);
+            LineTo(hdc, 150, 450);
+            LineTo(hdc, 100, 500);
+            LineTo(hdc, 50, 450);
+            //LineTo(hdc, 100, 400);
+            //선으로 도형을 만들었지만 속은 채워지지 않음.
+
+            EndPath(hdc);
+            //영역 설정 종료.
+            StrokeAndFillPath(hdc);
+
+
+            BeginPath(hdc); //별그리기
+            MoveToEx(hdc, 700, 500, NULL);  
+            LineTo(hdc, 800, 500);          
+            LineTo(hdc, 720, 580);
+            LineTo(hdc, 750, 450);
+            LineTo(hdc, 780, 580);
+            LineTo(hdc, 700, 500);
+            EndPath(hdc);
+            //영역 설정 종료.
+            StrokeAndFillPath(hdc);
+            //FillPath(hdc);
+
+            //사용이 끝난, 브러시/펜은 기존 브러시/펜을 사용하도록 selectObject를 하고
+            //새로 만들었던 브러시/펜은 DeleteObject로 할당 해제해야한다.
+
+            myBrush = (HBRUSH)SelectObject(hdc, oldBrush);
+            myPen = (HPEN)SelectObject(hdc, oldPen);
+            DeleteObject(myBrush);
+            DeleteObject(myPen);
+
+            
+            TextOut(hdc, 50, 50, L"Hello, API World!", wcslen(L"Hello, API World!"));
+            //텍스트는 도형과 무관. HBrush, HPen로 색상 변경 불가.
+            SetTextColor(hdc, RGB(0xff, 0, 0));
+            //0x = 16진수. ff = 255
+
+            const TCHAR* new_string = L"다시 한번 우려먹는 Hello, API World";
+            //TCHAR(WCHAR) = 문자 하나에 2byte를 투자하는 자료형. (유니코드)
+            TextOutW(hdc, 50, 70, new_string, wcslen(new_string));
+            
+           
 
             EndPaint(hWnd, &ps);
         }
