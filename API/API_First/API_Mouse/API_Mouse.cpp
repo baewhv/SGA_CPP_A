@@ -10,7 +10,7 @@
 #define WIN_WIDTH 1280
 #define WIN_HEIGHT 800
 
-#define MOVE_SPEED 0.5f
+#define MOVE_SPEED 0.005f
 
 // 전역 변수:
 HINSTANCE hInst;                                // 현재 인스턴스입니다.
@@ -41,7 +41,14 @@ HWND hWnd;
 */
 UINT key_map = 0;
 
-POINT obj_pos = { WIN_WIDTH / 2, WIN_HEIGHT / 2 }; //마우스의 위치
+struct FPOINT
+{
+	float x;
+	float y;
+} obj_pos = { WIN_WIDTH / 2, WIN_HEIGHT / 2 }; //초기 도형 위치
+//정수형 속도는 너무빨라 소수형 속도로 제어를 하였다.
+
+UINT loop_count = 0;
 
 // 이 코드 모듈에 포함된 함수의 선언을 전달합니다:
 ATOM                MyRegisterClass(HINSTANCE hInstance);
@@ -77,6 +84,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	// 기본 메시지 루프입니다:
 	while (GetMessage(&msg, nullptr, 0, 0))
 	{
+		// 루프는 초당 수천 ~ 수만 이상의 호출이 진행된다.
+		// 기기마다 사양이 다르고 같은 기기라 할 지라도 타 프로그램에 의해 할당될 메모리 등등 차이가 있을 수 있다.
+		// 메인루프는 메세지가 발생할 때만 작동을 한다.
 		if (!TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
 		{
 			TranslateMessage(&msg);
@@ -102,6 +112,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 			}
 			InvalidateRect(hWnd, NULL, false);
 		}
+		loop_count++;
 	}
 
 	return (int)msg.wParam;
@@ -233,6 +244,9 @@ LRESULT CALLBACK WndProc(
 			mouse_pos.x + 50, mouse_pos.y + 50);
 		Ellipse(hdc, obj_pos.x - 10, obj_pos.y - 10,
 			obj_pos.x + 10, obj_pos.y + 10);
+
+		std::wstring count = std::to_wstring(loop_count);
+		TextOut(hdc, 10, 10, count.c_str(), count.size());
 
 		// TODO: 여기에 hdc를 사용하는 그리기 코드를 추가합니다...
 		EndPaint(hWnd, &ps);
