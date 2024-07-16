@@ -127,19 +127,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="API_First.h" />
+    <ClInclude Include="API_1_First.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="API_First.cpp" />
+    <ClCompile Include="API_1_First.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="API_First.rc" />
+    <ResourceCompile Include="API_1_First.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="API_First.ico" />
+    <Image Include="API_1_First.ico" />
     <Image Include="small.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

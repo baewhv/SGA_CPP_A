@@ -24,17 +24,17 @@
     <ClInclude Include="Resource.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="API_First.h">
+    <ClInclude Include="API_1_First.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="API_First.cpp">
+    <ClCompile Include="API_1_First.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="API_First.rc">
+    <ResourceCompile Include="API_1_First.rc">
       <Filter>리소스 파일</Filter>
     </ResourceCompile>
   </ItemGroup>
@@ -42,7 +42,7 @@
     <Image Include="small.ico">
       <Filter>리소스 파일</Filter>
     </Image>
-    <Image Include="API_First.ico">
+    <Image Include="API_1_First.ico">
       <Filter>리소스 파일</Filter>
     </Image>
   </ItemGroup>

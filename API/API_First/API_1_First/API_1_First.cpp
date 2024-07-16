@@ -2,7 +2,7 @@
 //
 
 #include "framework.h"
-#include "API_First.h"
+#include "API_1_First.h"
 
 #define MAX_LOADSTRING 100
 
@@ -29,7 +29,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     // 전역 문자열을 초기화합니다.
     LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);         //타이틀 주소.
-    LoadStringW(hInstance, IDC_APIFIRST, szWindowClass, MAX_LOADSTRING);    //
+    LoadStringW(hInstance, IDC_API1FIRST, szWindowClass, MAX_LOADSTRING);    //
     MyRegisterClass(hInstance);
     //Resource.h에 기록된 값을 주소로 하여 각 항목 주소에 접근.
     
@@ -40,7 +40,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         return FALSE;
     }
 
-    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_APIFIRST));
+    HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_API1FIRST));
 
     MSG msg;
 
@@ -77,10 +77,10 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.cbClsExtra     = 0;
     wcex.cbWndExtra     = 0;
     wcex.hInstance      = hInstance;
-    wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_APIFIRST));
+    wcex.hIcon          = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_API1FIRST));
     wcex.hCursor        = LoadCursor(nullptr, IDC_ARROW);
     wcex.hbrBackground  = (HBRUSH)(COLOR_WINDOW+1);
-    wcex.lpszMenuName   = MAKEINTRESOURCEW(IDC_APIFIRST);
+    wcex.lpszMenuName   = MAKEINTRESOURCEW(IDC_API1FIRST);
     wcex.lpszClassName  = szWindowClass;
     wcex.hIconSm        = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
 

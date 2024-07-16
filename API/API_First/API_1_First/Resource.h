@@ -5,13 +5,13 @@
 #define IDS_APP_TITLE			103
 
 #define IDR_MAINFRAME			128
-#define IDD_APIFIRST_DIALOG	102
+#define IDD_API1FIRST_DIALOG	102
 #define IDD_ABOUTBOX			103
 #define IDM_ABOUT				104
 #define IDM_EXIT				105
-#define IDI_APIFIRST			107  //프로젝트 생성 시 파일명에 따라 정의되므로, 프로젝트 명칭이 바뀌면 이곳을 주의할 것.
+#define IDI_API1FIRST			107  //프로젝트 생성 시 파일명에 따라 정의되므로, 프로젝트 명칭이 바뀌면 이곳을 주의할 것.
 #define IDI_SMALL				108
-#define IDC_APIFIRST			109
+#define IDC_API1FIRST			109
 #define IDC_MYICON				2
 #ifndef IDC_STATIC
 #define IDC_STATIC				-1
