@@ -13,6 +13,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "API_1_First", "API_1_First\
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "API_2_Mouse", "API_2_Mouse\API_2_Mouse.vcxproj", "{E3E6CC8A-CCA7-492D-84D9-9C0080CE9AE2}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Homework2", "Homework2\Homework2.vcxproj", "{A347E754-C168-45F1-9124-466934AFBB09}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -61,6 +63,14 @@ Global
 		{E3E6CC8A-CCA7-492D-84D9-9C0080CE9AE2}.Release|x64.Build.0 = Release|x64
 		{E3E6CC8A-CCA7-492D-84D9-9C0080CE9AE2}.Release|x86.ActiveCfg = Release|Win32
 		{E3E6CC8A-CCA7-492D-84D9-9C0080CE9AE2}.Release|x86.Build.0 = Release|Win32
+		{A347E754-C168-45F1-9124-466934AFBB09}.Debug|x64.ActiveCfg = Debug|x64
+		{A347E754-C168-45F1-9124-466934AFBB09}.Debug|x64.Build.0 = Debug|x64
+		{A347E754-C168-45F1-9124-466934AFBB09}.Debug|x86.ActiveCfg = Debug|Win32
+		{A347E754-C168-45F1-9124-466934AFBB09}.Debug|x86.Build.0 = Debug|Win32
+		{A347E754-C168-45F1-9124-466934AFBB09}.Release|x64.ActiveCfg = Release|x64
+		{A347E754-C168-45F1-9124-466934AFBB09}.Release|x64.Build.0 = Release|x64
+		{A347E754-C168-45F1-9124-466934AFBB09}.Release|x86.ActiveCfg = Release|Win32
+		{A347E754-C168-45F1-9124-466934AFBB09}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
