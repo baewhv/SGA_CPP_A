@@ -6,6 +6,9 @@ enum TILES {
 	road = 1,
 	wall = 2,
 	home = 3,
+	stone = 4,
+	hstone = 5,
+	coin = 6
 };
 
 enum OJB_TYPE {

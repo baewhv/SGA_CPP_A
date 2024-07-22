@@ -39,8 +39,8 @@ HBITMAP buffer_bitmap;
 void				CreateBackPage(HWND, HINSTANCE, HDC*, HBITMAP*);
 
 void				ResetGame();
-bool				CheckMove(int x, int y, int direction);
-int Stones[10][10];
+bool				MoveObject(int x, int y, int direction);
+int Tiles[10][10];
 
 //키 입력 변수
 #define K_LEFT      1
@@ -57,11 +57,7 @@ UINT key_map = 0;
 #define M_UP        2
 #define M_DOWN      3
 
-struct FPOINT
-{
-	int x;
-	int y;
-} char_pos = { WIN_WIDTH / 2, WIN_HEIGHT / 2 };
+POINT char_pos = { WIN_WIDTH / 2, WIN_HEIGHT / 2 };
 
 
 
@@ -74,6 +70,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 	UNREFERENCED_PARAMETER(lpCmdLine);
 
 	// TODO: 여기에 코드를 입력합니다.
+	
 
 	// 전역 문자열을 초기화합니다.
 	LoadStringW(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
@@ -288,16 +285,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				case home:
 					SelectObject(buffer_hdc, HomeBrush);
 					Rectangle(buffer_hdc, left, top, right, bottom);
-
+					if (Tiles[i][j] != 1)
+					{
 					BeginPath(buffer_hdc);
 					MoveToEx(buffer_hdc, left + game_tile_x / 2 + 3, top + 5, NULL);
 					LineTo(buffer_hdc, left + 3, top + game_tile_y * 0.4f);
 					LineTo(buffer_hdc, right - 2, top + game_tile_y * 0.4f);
 					EndPath(buffer_hdc);
 					StrokeAndFillPath(buffer_hdc);
-
-					if (Stones[i][j] != 1)
-					{
 					
 					BeginPath(buffer_hdc);
 					MoveToEx(buffer_hdc, left + game_tile_y * 0.2f, top + game_tile_y * 0.4f, NULL);
@@ -341,7 +336,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		{
 			for (int j = 0; j < GAMEBOARD_SIZE_X; j++)
 			{
-				if (Stones[i][j] == 1)
+				if (Tiles[i][j] == 1)
 				{
 					if (tileData[i][j] == home)
 					{
@@ -425,21 +420,21 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		case VK_LEFT:
 		{
 			key_map &= ~K_LEFT;
-			if (CheckMove(char_pos.x - 1, char_pos.y, M_LEFT))
+			if (MoveObject(char_pos.x - 1, char_pos.y, M_LEFT))
 				char_pos.x -= 1;
 		}
 		break;
 		case VK_RIGHT:
 		{
 			key_map &= ~K_RIGHT;
-			if (CheckMove(char_pos.x + 1, char_pos.y, M_RIGHT))
+			if (MoveObject(char_pos.x + 1, char_pos.y, M_RIGHT))
 				char_pos.x += 1;
 		}
 		break;
 		case VK_UP:
 		{
 			key_map &= ~K_UP;
-			if (CheckMove(char_pos.x, char_pos.y - 1, M_UP))
+			if (MoveObject(char_pos.x, char_pos.y - 1, M_UP))
 				char_pos.y -= 1;
 
 		}
@@ -447,7 +442,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		case VK_DOWN:
 		{
 			key_map &= ~K_DOWN;
-			if (CheckMove(char_pos.x, char_pos.y + 1, M_DOWN))
+			if (MoveObject(char_pos.x, char_pos.y + 1, M_DOWN))
 				char_pos.y += 1;
 		}
 		break;
@@ -516,12 +511,12 @@ void ResetGame()
 	{
 		for (int j = 0; j < GAMEBOARD_SIZE_X; j++)
 		{
-			Stones[i][j] = 0;
+			Tiles[i][j] = 0;
 		}
 	}
 	for (int i = 0; i < STONE_COUNT; i++)
 	{
-		Stones[objData[i][0]][objData[i][1]] = 1;
+		Tiles[objData[i][0]][objData[i][1]] = 1;
 	}
 	for (int i = 0; i < GAMEBOARD_SIZE_Y; i++)
 	{
@@ -537,48 +532,47 @@ void ResetGame()
 
 }
 
-bool CheckMove(int x, int y, int direction)
+bool MoveObject(int x, int y, int direction)
 {
 	if (x < 0 || x > GAMEBOARD_SIZE_X - 1 ||	//맵 최대 범위 체크
 		y < 0 || y > GAMEBOARD_SIZE_Y - 1 || tileData[y][x] == wall)
 		return false;
 
-	if (Stones[y][x] == 1)
+	if (Tiles[y][x] == 1)
 	{
 		switch (direction)
 		{
 		case M_LEFT:
 			if (tileData[y][x - 1] == wall ||
 				x - 1 < 0 || x - 1 > GAMEBOARD_SIZE_X - 1 ||
-				Stones[y][x - 1] == 1)
+				Tiles[y][x - 1] == 1)
 				return false;
-			Stones[y][x] = 0;
-			Stones[y][x - 1] = 1;
-
+			Tiles[y][x] = 0;
+			Tiles[y][x - 1] = 1;
 			break;
 		case M_RIGHT:
 			if (tileData[y][x + 1] == wall ||
 				x + 1 < 0 || x + 1 > GAMEBOARD_SIZE_X - 1 ||
-				Stones[y][x + 1] == 1)
+				Tiles[y][x + 1] == 1)
 				return false;
-			Stones[y][x] = 0;
-			Stones[y][x + 1] = 1;
+			Tiles[y][x] = 0;
+			Tiles[y][x + 1] = 1;
 			break;
 		case M_UP:
 			if (tileData[y - 1][x] == wall ||
 				y - 1 < 0 || y - 1 > GAMEBOARD_SIZE_Y - 1 ||
-				Stones[y - 1][x] == 1)
+				Tiles[y - 1][x] == 1)
 				return false;
-			Stones[y][x] = 0;
-			Stones[y - 1][x] = 1;
+			Tiles[y][x] = 0;
+			Tiles[y - 1][x] = 1;
 			break;
 		case M_DOWN:
 			if (tileData[y + 1][x] == wall ||
 				y + 1 < 0 || y + 1 > GAMEBOARD_SIZE_Y - 1 ||
-				Stones[y + 1][x] == 1)
+				Tiles[y + 1][x] == 1)
 				return false;
-			Stones[y][x] = 0;
-			Stones[y + 1][x] = 1;
+			Tiles[y][x] = 0;
+			Tiles[y + 1][x] = 1;
 			break;
 		}
 	}
