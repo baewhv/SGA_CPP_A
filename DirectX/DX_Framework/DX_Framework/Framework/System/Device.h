@@ -3,8 +3,10 @@
 class Device
 {
 private:
-	ID3D11Device* device;    // CPU의 연산, 리소스 로딩 등 출력 외 다른 기능들을 종합적으로 하는 기본 장치
-	ID3D11DeviceContext* device_context; // GPU에서 하는 일을 여기서 담당
+	ID3D11Device* device;    
+	// CPU의 연산, 리소스 로딩 등 출력 외 다른 기능들을 종합적으로 하는 기본 장치
+	ID3D11DeviceContext* device_context; 
+	// GPU에서 하는 일, 즉 실제 그래픽을 출력시니는 결과물을 계산하는 작업을 여기서 담당
 
 	IDXGISwapChain* swap_chain;  // 더블버퍼링에 사용되는 객체
 	ID3D11RenderTargetView* render_target_view;   // 후면버퍼에서 사용할 메모리
@@ -34,4 +36,5 @@ public:
 
 	ID3D11Device* GetDevice() { return device; }
 	ID3D11DeviceContext* GetDeviceContext() { return device_context; }
+	// Device는 
 };
