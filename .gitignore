@@ -432,3 +432,4 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 
+/DirectX_notConnected/DX_Framework
