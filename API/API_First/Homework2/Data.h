@@ -20,8 +20,8 @@ enum OJB_TYPE {
 TILES tileData[10][10] = {
 	{wall,wall,wall,wall,road,wall,wall,wall,wall,wall},
 	{wall,road,road,road,road,road,road,road,road,wall},
-	{wall,road,road,road,road,road,road,road,road,wall},
-	{road,road,road,road,wall,road,road,road,road,wall},
+	{wall,road,road,road,road,road,coin,road,road,wall},
+	{road,road,coin,road,wall,road,road,road,coin,wall},
 	{wall,road,wall,wall,wall,wall,wall,wall,road,wall},
 	{wall,road,road,road,road,road,road,road,road,wall},
 	{wall,road,wall,wall,wall,wall,wall,wall,road,wall},

@@ -93,7 +93,7 @@ void Device::SetViewPoint()
 void Device::Clear()
 // 화면을 초기화하는 함수
 {
-    float clear_color[4] = { 0.0f, 0.125f, 0.3f, 1.0f };
+    float clear_color[4] = { 1.0f, 0.125f, 0.3f, 0.1f };
     device_context->ClearRenderTargetView(render_target_view, clear_color);
 
     // 기존에 Render() 함수를 처음 실행할 때마다 화면 초기화했던 것을

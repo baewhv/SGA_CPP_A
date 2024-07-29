@@ -55,7 +55,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
             }
 
         program.Update();
+        //그릴것들을 계산
         program.Render();
+        //계산이 끝났으면 화면에 그리기.
 
     }
 

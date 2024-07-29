@@ -16,7 +16,7 @@
 #include <windows.h>
 
 // 주로 사용할 상수들을 지정하는 매크로문
-#define WIN_START_X -1800
+#define WIN_START_X 100
 #define WIN_START_Y 100
 // 창이 처음에 만들어질 위치를 지정
 // 만약 본 코드를 받아서 사용하는데 화면이 안 나온다면
@@ -67,6 +67,7 @@ typedef XMMATRIX Matrix;
 // 이 아래의 내용들은 우리가 직접 만들어낸 프레임워크의 헤더들
 // 프레임워크를 새로이 구성할 때마다 추가될 예정
 // 이 아래에 추가되는 헤더들은 반드시 올바른 순서대로 추가되어야 함
+
 
 // Framework Header
 #include"Framework/System/Device.h"
