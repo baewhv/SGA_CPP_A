@@ -20,3 +20,8 @@ void PixelShader::Release()
 {
 	PS->Release();
 }
+
+void PixelShader::Set()
+{
+    DVC->PSSetShader(PS, nullptr, 0);
+}

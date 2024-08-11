@@ -15,4 +15,5 @@ public:
 	void Release();
 	ID3D11InputLayout* GetInputLayout() { return input_layout; }
 	ID3D11VertexShader* GetVertexShader() { return VS; }
+	void Set();
 };

@@ -77,3 +77,10 @@ void VertexShader::Release()
     VS->Release();
     input_layout->Release();
 }
+
+
+void VertexShader::Set()
+{
+    DVC->IASetInputLayout(input_layout);
+    DVC->VSSetShader(VS, nullptr, 0);
+}

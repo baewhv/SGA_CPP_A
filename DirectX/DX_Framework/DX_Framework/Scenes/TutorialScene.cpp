@@ -45,9 +45,12 @@ TutorialScene::TutorialScene()
 
 
 		Vertex(+0.45f, -0.3f, 1.0f, 1.0f, 1.0f),
-		Vertex(+0.3f, -0.3f, 1.0f, 1.0f, 1.0f),
+
 		Vertex(+0.6f, -0.3f, 1.0f, 1.0f, 1.0f),
-		Vertex(+0.45f, -0.3f, 1.0f, 1.0f, 1.0f),
+		Vertex(+0.3f, -0.3f, 1.0f, 1.0f, 1.0f),
+		Vertex(+0.45f, -0.6f, 1.0f, 1.0f, 1.0f),
+		Vertex(+0.6f, -0.3f, 1.0f, 1.0f, 1.0f),
+		
 
 		//Vertex(+0.9f, +0.45f, 1.0f, 0.8f, 1.0f),
 		
@@ -113,12 +116,20 @@ void TutorialScene::Render()
 	(0, 1, &vertex_buffer, &stride, &offset);
 	// 삼각형이 보유하고 있는 정점이 저장된 버퍼를 디바이스에 세팅
 	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology
-	(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 	Device::Get()->GetDeviceContext()->Draw(6, 0);
 	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology
 	(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 	Device::Get()->GetDeviceContext()->Draw(5, 6);
+
+	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINELIST);
+
+	Device::Get()->GetDeviceContext()->Draw(4, 10);
+	
+	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology
+	(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	Device::Get()->GetDeviceContext()->Draw(4, 11);
 	
 
 	//Device::Get()->GetDeviceContext()->Draw(3, 6);

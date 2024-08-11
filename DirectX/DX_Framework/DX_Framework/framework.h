@@ -31,6 +31,9 @@
 // 화면 중앙의 좌표를 매크로로서 손쉽게 이용할 수 있도록
 // 매크로 상수 선언
 
+#define DEVICE Device::Get()->GetDevice()
+#define DVC Device::Get()->GetDeviceContext()
+
 // C 런타임 헤더 파일입니다.
 #include <stdlib.h>
 #include <malloc.h>
@@ -70,17 +73,38 @@ typedef XMMATRIX Matrix;
 
 
 
-// Framework Header
-#include"Framework/System/Device.h"
+
+
+// Buffer Header
+#include"Framework/Buffer/VertexBuffer.h"
+#include"Framework/Buffer/ConstBuffer.h"
+#include"Framework/Buffer/GlobalBuffer.h"
+
+// Math Header
+#include"Framework/Math/Vector2.h"
+#include"Framework/Math/Transform.h"
+
+// Shader Header
 #include"Framework/Shader/VertexShader.h"
 #include"Framework/Shader/PixelShader.h"
+
+// Framework Header
+#include"Framework/System/Device.h"
 
 // Object Header 
 #include"Object/Shape/Vertex.h"
 
+// Shape Header
+#include"Object/Shape/Shape.h"
+#include"Object/Shape/SRTTriangle.h"
+
+// Transfomr Header
+#include"Object/Transform/NewTriangle.h"
+
 // Scenes Header
 #include"Scenes/Scene.h"
-#include"Scenes/TutorialScene.h"
+//#include"Scenes/TutorialScene.h"
+#include"Scenes/SRTScene.h"
 
 // Program Header
 #include"Program/Program.h"
