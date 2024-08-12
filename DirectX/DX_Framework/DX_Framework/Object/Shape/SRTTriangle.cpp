@@ -16,7 +16,7 @@ SRTTriangle::SRTTriangle(Float2 size, D3D11_PRIMITIVE_TOPOLOGY type)
 	switch (type)
 	{
 	case D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST:
-		verticies.emplace_back(0, -hf.y, 1.0f, 0.0f, 0.0f);
+		verticies.emplace_back(0, -hf.y, 1.0f, 1.0f, 1.0f);	//여기서 색상 지정중
 		verticies.emplace_back(hf.x, hf.y, 0.0f, 1.0f, 0.0f);
 		verticies.emplace_back(-hf.x, hf.y, 0.0f, 0.0f, 1.0f);
 		// 기존 도형의 경우엔 "정점이 화면의 어디에 찍혀있는지"를 좌표로서 입력했음
@@ -37,6 +37,7 @@ SRTTriangle::SRTTriangle(Float2 size, D3D11_PRIMITIVE_TOPOLOGY type)
 
 	VB = new VertexBuffer(verticies.data(), sizeof(Vertex), verticies.size());
 	CB = new ColourBuffer();
+	
 
 	// 도형 출력에 필요한 셰이더들과 버퍼들을 세팅
 
@@ -54,7 +55,6 @@ void SRTTriangle::Render()
 {
 	CB->SetPS(0);
 	// 픽셀 셰이더의 0번 슬롯에 이 버퍼를 등록해 데이터를 보냄
-
 	VB->Set(type);
 	VS->Set();
 	PS->Set();
