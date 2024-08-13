@@ -22,19 +22,19 @@ SRTScene::SRTScene()
 			Vector2(1, 1),							//scale
 			0.0f,
 			Vector2(100, 100));
-		basicTriangle->SetColor(Float4(1.0f, 0.0f, 0.0f, 1.0f));
+		//basicTriangle->SetColor(Float4(1.0f, 0.0f, 0.0f, 1.0f));
 		rotateTriangle = new NewTriangle(
-			Vector2(WIN_CENTER_X - 100, WIN_CENTER_Y - 100),	//position
+			Vector2(WIN_CENTER_X - 200, WIN_CENTER_Y - 100),	//position
 			Vector2(1, 1),								//scale
-			90.0f,										//rotation
+			20.0f,										//rotation
 			Vector2(100, 100));
 		rotateTriangle->SetColor(Float4(0.0f, 1.0f, 0.0f, 1.0f));
 		scaleTriangle = new NewTriangle(
-			Vector2(WIN_CENTER_X + 100, WIN_CENTER_Y - 100),	//position
+			Vector2(WIN_CENTER_X + 200, WIN_CENTER_Y - 100),	//position
 			Vector2(1, 1),								//scale
 			0.0f,										//rotation
-			Vector2(100, 100));
-		rotateTriangle->SetColor(Float4(0.0f, 0.0f, 1.0f, 1.0f));
+			Vector2(200, 100));
+		scaleTriangle->SetColor(Float4(0.0f, 0.0f, 1.0f, 1.0f));
 		moveTriangle = new NewTriangle(
 			Vector2(WIN_CENTER_X - 300, WIN_CENTER_Y + 100),	//position
 			Vector2(1, 1),							//scale
@@ -79,22 +79,27 @@ SRTScene::~SRTScene()
 void SRTScene::Update()
 {
 	frames++;
-	if ((frames / 10) % 2 != 0)
+	if ((frames / 30) % 2 != 0)
 	{
 		frameCheck = false;
 	}
 	else
 	{
 		frameCheck = true;
-
 	}
 
 	moveTriangle->pos.x += 1.0f * (frameCheck ? 1.0f : -1.0f);
 	moveTriangle->pos.y += 1.0f * (frameCheck ? 1.0f : -1.0f);
-	spinTriangle->rot.z += 0.1f * (frameCheck ? 1.0f : -1.0f);
+	spinTriangle->rot.z += 0.2f * (frameCheck ? 1.0f : -1.0f);
+
 	bumpTriangle->scale.x += 0.01f * (frameCheck ? 1.0f : -1.0f);
 	bumpTriangle->scale.y += 0.01f * (frameCheck ? 1.0f : -1.0f);
-	twinkleTriangle->SetColor(Float4(0.5f + (0.1f * (frameCheck ? 1.0f : -1.0f)), 0.0f + (0.1f * (frameCheck ? 1.0f : -1.0f)), 0.0f, 1.0f));
+
+	twinkleTriangle->SetColor(Float4(
+		0.5f + (0.1f * (frameCheck ? 1.0f : -1.0f)), 
+		0.2f + (0.1f * (frameCheck ? 1.0f : -1.0f)), 
+		0.0f, 
+		1.0f));
 
 
 	basicTriangle->Update();

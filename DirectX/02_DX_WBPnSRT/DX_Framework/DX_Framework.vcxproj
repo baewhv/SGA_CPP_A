@@ -171,11 +171,14 @@
     <ClInclude Include="Framework\Shader\PixelShader.h" />
     <ClInclude Include="Framework\Shader\VertexShader.h" />
     <ClInclude Include="Framework\System\Device.h" />
+    <ClInclude Include="Object\Shape\Shape.h" />
+    <ClInclude Include="Object\Shape\SRTTriangle.h" />
     <ClInclude Include="Object\Shape\Vertex.h" />
+    <ClInclude Include="Object\Transform\NewTriangle.h" />
     <ClInclude Include="Program\Program.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Scenes\Scene.h" />
-    <ClInclude Include="Scenes\TutorialScene.h" />
+    <ClInclude Include="Scenes\SRTScene.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
@@ -186,11 +189,18 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Framework\Buffer\ConstBuffer.cpp" />
+    <ClCompile Include="Framework\Buffer\VertexBuffer.cpp" />
+    <ClCompile Include="Framework\Math\Transform.cpp" />
+    <ClCompile Include="Framework\Math\Vector2.cpp" />
     <ClCompile Include="Framework\Shader\PixelShader.cpp" />
     <ClCompile Include="Framework\Shader\VertexShader.cpp" />
     <ClCompile Include="Framework\System\Device.cpp" />
+    <ClCompile Include="Object\Shape\Shape.cpp" />
+    <ClCompile Include="Object\Shape\SRTTriangle.cpp" />
+    <ClCompile Include="Object\Transform\NewTriangle.cpp" />
     <ClCompile Include="Program\Program.cpp" />
-    <ClCompile Include="Scenes\TutorialScene.cpp" />
+    <ClCompile Include="Scenes\SRTScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="DX_Framework.rc" />

@@ -11,5 +11,5 @@ public:
 
 	void Release();
 	ID3D11PixelShader* GetPixelShader() { return PS; }
-
+	void Set();
 };

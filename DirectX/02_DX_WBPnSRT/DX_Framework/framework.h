@@ -14,6 +14,9 @@
 #define WIN32_LEAN_AND_MEAN             // 거의 사용되지 않는 내용을 Windows 헤더에서 제외합니다.
 // Windows 헤더 파일
 #include <windows.h>
+#include <windowsx.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 
 // 주로 사용할 상수들을 지정하는 매크로문
 #define WIN_START_X 100
@@ -30,6 +33,9 @@
 #define WIN_CENTER_Y (WIN_HEIGHT * 0.5f)
 // 화면 중앙의 좌표를 매크로로서 손쉽게 이용할 수 있도록
 // 매크로 상수 선언
+
+#define DEVICE Device::Get()->GetDevice()
+#define DVC Device::Get()->GetDeviceContext()
 
 // C 런타임 헤더 파일입니다.
 #include <stdlib.h>
@@ -91,9 +97,17 @@ typedef XMMATRIX Matrix;
 // Object Header 
 #include"Object/Shape/Vertex.h"
 
+// Shape Header
+#include"Object/Shape/Shape.h"
+#include"Object/Shape/SRTTriangle.h"
+
+// Transfomr Header
+#include"Object/Transform/NewTriangle.h"
+
 // Scenes Header
 #include"Scenes/Scene.h"
-#include"Scenes/TutorialScene.h"
+//#include"Scenes/TutorialScene.h"
+#include"Scenes/SRTScene.h"
 
 // Program Header
 #include"Program/Program.h"

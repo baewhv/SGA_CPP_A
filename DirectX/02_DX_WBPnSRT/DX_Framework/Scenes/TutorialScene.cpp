@@ -123,9 +123,10 @@ void TutorialScene::Render()
 	(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 	Device::Get()->GetDeviceContext()->Draw(5, 6);
 
-	//Device::Get()->GetDeviceContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINELIST);
+	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_LINELIST);
 
-	//Device::Get()->GetDeviceContext()->Draw(4, 10);
+	Device::Get()->GetDeviceContext()->Draw(4, 10);
+	
 	Device::Get()->GetDeviceContext()->IASetPrimitiveTopology
 	(D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP);
 	Device::Get()->GetDeviceContext()->Draw(4, 11);
