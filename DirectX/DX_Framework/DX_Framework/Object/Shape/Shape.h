@@ -5,6 +5,8 @@ protected:
 	vector<Vertex> verticies = {};
 	// vector를 이용해 이 도형이 출력되는 데 사용할 정점을 저장
 
+	vector<Vertex> vertices_uv = {};
+
 	float pos_x, pos_y;
 	// 도형의 위치를 기록해둘 변수
 	VertexBuffer* VB;

@@ -34,9 +34,81 @@ void Program::Render()
 void Program::Create()
 {
 	Device::Get(); // 싱글톤을 여기서 생성
+
+	CreateProjection();
+	CreateSamplerState();
+	CreateBlendState();
+	CreateRasterizerState();
 }
 
 void Program::Delete()
 {
 	Device::Delete();
 }
+
+void Program::CreateProjection() //카메라역할 -> SRTScene에서 사용.
+{
+	view = new MatrixBuffer();
+	projection = new MatrixBuffer();
+
+	Matrix orthographic = XMMatrixOrthographicOffCenterLH
+	(
+		0.0f, (float)WIN_WIDTH,
+		(float)WIN_HEIGHT, 0.0f,
+		-1.0f, 1.0f
+	);
+
+	projection->Set(orthographic);
+	view->SetVS(1);
+	projection->SetVS(2);
+}
+
+void Program::CreateSamplerState()
+{
+	D3D11_SAMPLER_DESC desc = {};
+	desc.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+
+	desc.AddressU = D3D11_TEXTURE_ADDRESS_MIRROR;
+	desc.AddressV = D3D11_TEXTURE_ADDRESS_MIRROR;
+	desc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+
+	desc.ComparisonFunc = D3D11_COMPARISON_NEVER;
+	desc.MinLOD = 0;
+	desc.MaxLOD = D3D11_FLOAT32_MAX;
+
+	DEVICE->CreateSamplerState(&desc, &samplerState);
+
+	DVC->PSSetSamplers(0, 1, &samplerState);
+}
+
+void Program::CreateBlendState()
+{
+	D3D11_BLEND_DESC desc = {};
+	desc.RenderTarget[0].BlendEnable = true;
+	desc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
+	desc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
+	desc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+
+	desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+	desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+	desc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+
+	desc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+
+	DEVICE->CreateBlendState(&desc, &blendState);
+
+	float blendFactor[] = { 0, 0, 0, 0 };
+	DVC->OMSetBlendState(blendState, blendFactor, 0xffffffff);
+}
+
+void Program::CreateRasterizerState()
+{
+	D3D11_RASTERIZER_DESC desc = {};
+	desc.CullMode = D3D11_CULL_NONE;
+	desc.FillMode = D3D11_FILL_SOLID;
+
+	DEVICE->CreateRasterizerState(&desc, &rasterizerState);
+
+	DVC->RSSetState(rasterizerState);
+}	
+

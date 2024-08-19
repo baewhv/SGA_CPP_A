@@ -8,6 +8,7 @@ PixelShader::PixelShader(LPCWSTR file_loc, DWORD flags)
 
     Device::Get()->GetDevice()->CreatePixelShader(pixelBlob->GetBufferPointer(),
         pixelBlob->GetBufferSize(), nullptr, &PS);
+
     pixelBlob->Release();
 }
 

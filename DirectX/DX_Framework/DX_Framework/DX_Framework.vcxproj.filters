@@ -72,6 +72,9 @@
     <ClInclude Include="Scenes\SRTScene.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Object\Shape\RectUV.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DX_Framework.cpp">
@@ -116,6 +119,9 @@
     <ClCompile Include="Scenes\SRTScene.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="Object\Shape\RectUV.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="DX_Framework.rc">
@@ -133,5 +139,7 @@
   <ItemGroup>
     <FxCompile Include="Shader\PixelShader\PixelShader.hlsl" />
     <FxCompile Include="Shader\VertexShader\VertexShader.hlsl" />
+    <FxCompile Include="Shader\VertexShader\VertexUV.hlsl" />
+    <FxCompile Include="Shader\PixelShader\PixelUV.hlsl" />
   </ItemGroup>
 </Project>

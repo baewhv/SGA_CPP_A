@@ -13,6 +13,7 @@ private:
 	NewTriangle* spinTriangle;
 	NewTriangle* bumpTriangle;
 	NewTriangle* twinkleTriangle;
+	RectUV* image;
 public:
 	SRTScene();
 	~SRTScene();

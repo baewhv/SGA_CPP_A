@@ -60,6 +60,9 @@ SRTScene::SRTScene()
 			Vector2(100, 100));
 	}
 
+	image = new RectUV(Vector2(300, 300));
+
+
 }
 
 SRTScene::~SRTScene()

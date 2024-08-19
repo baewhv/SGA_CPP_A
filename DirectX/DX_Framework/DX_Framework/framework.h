@@ -100,6 +100,7 @@ typedef XMMATRIX Matrix;
 // Shape Header
 #include"Object/Shape/Shape.h"
 #include"Object/Shape/SRTTriangle.h"
+#include"Object/Shape/RectUV.h"
 
 // Transfomr Header
 #include"Object/Transform/NewTriangle.h"
