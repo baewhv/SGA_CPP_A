@@ -53,7 +53,8 @@ VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
         // 정점 셰이더에 입력된다는 것을 시스템에 알리는 것이 layouts의 역할
     };
 
-    D3D11_INPUT_ELEMENT_DESC layouts_UV[] = {
+    D3D11_INPUT_ELEMENT_DESC layouts_UV[] = 
+    {
         {"POSITION",
         0,
         DXGI_FORMAT_R32G32B32_FLOAT,

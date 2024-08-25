@@ -433,3 +433,4 @@ FodyWeavers.xsd
 *.sln.iml
 
 /DirectX_notConnected/DX_Framework
+/DirectX/gitignore

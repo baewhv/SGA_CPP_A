@@ -55,6 +55,10 @@
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "d3dcompiler.lib")
 
+//directXTex 사용
+#pragma comment(lib, "dxguid.lib")
+#include "../DirectXTex/DirectXTex.h"
+
 using namespace std;
 using namespace DirectX;
 // DX 쪽의 클래스들은 상당수 DirectX라는 네임스페이스 안에 있음
@@ -73,6 +77,7 @@ typedef XMMATRIX Matrix;
 // 이 아래의 내용들은 우리가 직접 만들어낸 프레임워크의 헤더들
 // 프레임워크를 새로이 구성할 때마다 추가될 예정
 // 이 아래에 추가되는 헤더들은 반드시 올바른 순서대로 추가되어야 함
+
 
 
 
@@ -105,10 +110,12 @@ typedef XMMATRIX Matrix;
 // Transfomr Header
 #include"Object/Transform/NewTriangle.h"
 
+
 // Scenes Header
 #include"Scenes/Scene.h"
 //#include"Scenes/TutorialScene.h"
 #include"Scenes/SRTScene.h"
+
 
 // Program Header
 #include"Program/Program.h"

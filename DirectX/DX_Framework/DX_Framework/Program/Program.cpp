@@ -71,6 +71,7 @@ void Program::CreateSamplerState()
 	desc.AddressU = D3D11_TEXTURE_ADDRESS_MIRROR;
 	desc.AddressV = D3D11_TEXTURE_ADDRESS_MIRROR;
 	desc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+	//꼭지점의 범위를 벗어났을 때 처리하는 방법.
 
 	desc.ComparisonFunc = D3D11_COMPARISON_NEVER;
 	desc.MinLOD = 0;
@@ -82,6 +83,7 @@ void Program::CreateSamplerState()
 }
 
 void Program::CreateBlendState()
+//이미지의 투명도를 담당. 
 {
 	D3D11_BLEND_DESC desc = {};
 	desc.RenderTarget[0].BlendEnable = true;
@@ -102,6 +104,7 @@ void Program::CreateBlendState()
 }
 
 void Program::CreateRasterizerState()
+//그래픽 파이프라인의 래스터라이저 단계.
 {
 	D3D11_RASTERIZER_DESC desc = {};
 	desc.CullMode = D3D11_CULL_NONE;
