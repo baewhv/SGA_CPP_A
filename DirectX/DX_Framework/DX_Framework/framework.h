@@ -98,6 +98,7 @@ typedef XMMATRIX Matrix;
 
 // Framework Header
 #include"Framework/System/Device.h"
+#include"Framework/System/MouseManager.h"
 
 // Object Header 
 #include"Object/Shape/Vertex.h"
@@ -109,12 +110,17 @@ typedef XMMATRIX Matrix;
 
 // Transfomr Header
 #include"Object/Transform/NewTriangle.h"
+#include"Object/Transform/NewUV.h"
+
 
 
 // Scenes Header
 #include"Scenes/Scene.h"
 //#include"Scenes/TutorialScene.h"
 #include"Scenes/SRTScene.h"
+#include"Scenes/ImageScene.h"
+
+
 
 
 // Program Header

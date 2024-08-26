@@ -44,8 +44,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 	MSG msg = {};
 	Program program;
-	//DWORD time_stamp = timeGetTime();
-	//DWORD delta_time = 0;
+	//MouseManager::Get()->SetMousePos(Float2(0.0f,0.0f));
+	DWORD time_stamp = timeGetTime();
+	DWORD delta_time = 0;
 	// 기본 메시지 루프입니다:
 	while (msg.message != WM_QUIT)
 	{
@@ -55,16 +56,16 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 				TranslateMessage(&msg);
 				DispatchMessage(&msg);
 			}
-		//DWORD current_time = timeGetTime();
+		DWORD current_time = timeGetTime();
 
-		//delta_time += current_time - time_stamp;
-		//if (delta_time >= 17)
-		//{
-		//	delta_time = 0;
-		//}
-		//time_stamp = timeGetTime();
-		program.Update();
-		program.Render();
+		delta_time += current_time - time_stamp;
+		if (delta_time >= 17)
+		{
+			delta_time = 0;
+			program.Update();
+			program.Render();
+		}
+		time_stamp = timeGetTime();
 	}
 
 	return (int)msg.wParam;
@@ -174,6 +175,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
+	case WM_MOUSEMOVE:
+	{
+		MouseManager::Get()->SetMousePos(Float2(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)));
+	}
 	default:
 		return DefWindowProc(hWnd, message, wParam, lParam);
 	}

@@ -171,11 +171,13 @@
     <ClInclude Include="Framework\Shader\PixelShader.h" />
     <ClInclude Include="Framework\Shader\VertexShader.h" />
     <ClInclude Include="Framework\System\Device.h" />
+    <ClInclude Include="Framework\System\MouseManager.h" />
     <ClInclude Include="Object\Shape\RectUV.h" />
     <ClInclude Include="Object\Shape\Shape.h" />
     <ClInclude Include="Object\Shape\SRTTriangle.h" />
     <ClInclude Include="Object\Shape\Vertex.h" />
     <ClInclude Include="Object\Transform\NewTriangle.h" />
+    <ClInclude Include="Object\Transform\NewUV.h" />
     <ClInclude Include="Program\Program.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Scenes\ImageScene.h" />
@@ -198,11 +200,14 @@
     <ClCompile Include="Framework\Shader\PixelShader.cpp" />
     <ClCompile Include="Framework\Shader\VertexShader.cpp" />
     <ClCompile Include="Framework\System\Device.cpp" />
+    <ClCompile Include="Framework\System\MouseManager.cpp" />
     <ClCompile Include="Object\Shape\RectUV.cpp" />
     <ClCompile Include="Object\Shape\Shape.cpp" />
     <ClCompile Include="Object\Shape\SRTTriangle.cpp" />
     <ClCompile Include="Object\Transform\NewTriangle.cpp" />
+    <ClCompile Include="Object\Transform\NewUV.cpp" />
     <ClCompile Include="Program\Program.cpp" />
+    <ClCompile Include="Scenes\ImageScene.cpp" />
     <ClCompile Include="Scenes\SRTScene.cpp" />
   </ItemGroup>
   <ItemGroup>
