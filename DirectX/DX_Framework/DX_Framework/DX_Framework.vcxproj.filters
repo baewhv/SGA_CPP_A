@@ -84,6 +84,12 @@
     <ClInclude Include="Framework\System\MouseManager.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="Object\Transform\TransformList.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="Object\Transform\ImageScene\Background.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="DX_Framework.cpp">
@@ -138,6 +144,9 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="Framework\System\MouseManager.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="Object\Transform\ImageScene\Background.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>

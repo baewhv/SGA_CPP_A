@@ -43,6 +43,7 @@
 #include <memory.h>
 #include <tchar.h>
 #include <vector>
+#include <string>
 #define _USE_MATH_DEFINES // math.h에 정의된 몇몇 상수를 이용하기 위해
 // 반드시 math.h를 포함하기 전에 선언해둬야 하는 키워드
 #include <math.h>
@@ -109,8 +110,7 @@ typedef XMMATRIX Matrix;
 #include"Object/Shape/RectUV.h"
 
 // Transfomr Header
-#include"Object/Transform/NewTriangle.h"
-#include"Object/Transform/NewUV.h"
+#include"Object/Transform/TransformList.h"
 
 
 

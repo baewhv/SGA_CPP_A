@@ -7,6 +7,8 @@ private:
 	ID3D11ShaderResourceView* srv;
 	NewTriangle* basicTriangle;
 
+	Background* bg;
+
 public:
 	ImageScene();
 	~ImageScene();

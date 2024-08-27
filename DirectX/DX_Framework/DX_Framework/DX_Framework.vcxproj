@@ -176,8 +176,10 @@
     <ClInclude Include="Object\Shape\Shape.h" />
     <ClInclude Include="Object\Shape\SRTTriangle.h" />
     <ClInclude Include="Object\Shape\Vertex.h" />
+    <ClInclude Include="Object\Transform\ImageScene\Background.h" />
     <ClInclude Include="Object\Transform\NewTriangle.h" />
     <ClInclude Include="Object\Transform\NewUV.h" />
+    <ClInclude Include="Object\Transform\TransformList.h" />
     <ClInclude Include="Program\Program.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Scenes\ImageScene.h" />
@@ -204,6 +206,7 @@
     <ClCompile Include="Object\Shape\RectUV.cpp" />
     <ClCompile Include="Object\Shape\Shape.cpp" />
     <ClCompile Include="Object\Shape\SRTTriangle.cpp" />
+    <ClCompile Include="Object\Transform\ImageScene\Background.cpp" />
     <ClCompile Include="Object\Transform\NewTriangle.cpp" />
     <ClCompile Include="Object\Transform\NewUV.cpp" />
     <ClCompile Include="Program\Program.cpp" />

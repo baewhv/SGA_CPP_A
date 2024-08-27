@@ -3,11 +3,12 @@ class NewUV : public Transform
 {
 private:
 	RectUV* rectUV;
+	ID3D11ShaderResourceView* srv;
 
 public:
-	NewUV(Vector2 p, Vector2 s, float a, Float2 size, Float2 uvStart, Float2 uvEnd,
+	NewUV(wstring file_loc, Vector2 p, Vector2 s, float a, Float2 size, Float2 uvStart, Float2 uvEnd,
 		D3D11_PRIMITIVE_TOPOLOGY type = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	NewUV(Vector2 p, Vector2 s, float a, RectUV* uv,
+	NewUV(wstring file_loc, Vector2 p, Vector2 s, float a, RectUV* uv,
 		D3D11_PRIMITIVE_TOPOLOGY type = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	~NewUV();
 
