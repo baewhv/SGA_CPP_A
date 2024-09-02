@@ -16,9 +16,9 @@ SRTTriangle::SRTTriangle(Float2 size, D3D11_PRIMITIVE_TOPOLOGY type)
 	switch (type)
 	{
 	case D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST:
-		verticies.emplace_back(0, -hf.y, 1.0f, 1.0f, 1.0f);	//여기서 색상 지정중
-		verticies.emplace_back(hf.x, hf.y, 0.0f, 1.0f, 0.0f);
-		verticies.emplace_back(-hf.x, hf.y, 0.0f, 0.0f, 1.0f);
+		vertices.emplace_back(0, -hf.y, 1.0f, 1.0f, 1.0f);	//여기서 색상 지정중
+		vertices.emplace_back(hf.x, hf.y, 0.0f, 1.0f, 0.0f);
+		vertices.emplace_back(-hf.x, hf.y, 0.0f, 0.0f, 1.0f);
 		// 기존 도형의 경우엔 "정점이 화면의 어디에 찍혀있는지"를 좌표로서 입력했음
 		// 이제는 SRT 변환을 이용해서 그리기 떄문에,
 		// 이 도형이 어디있는지는 Transform의 pos이 결정함
@@ -32,10 +32,10 @@ SRTTriangle::SRTTriangle(Float2 size, D3D11_PRIMITIVE_TOPOLOGY type)
 
 	DWORD flags = D3DCOMPILE_ENABLE_STRICTNESS | D3DCOMPILE_DEBUG;
 
-	VS = new VertexShader(L"Shader/VertexShader/VertexShader.hlsl", flags);
+	VS = new VertexShader(L"Shader/VertexShader/VertexShader.hlsl");
 	PS = new PixelShader(L"Shader/PixelShader/PixelShader.hlsl", flags);
 
-	VB = new VertexBuffer(verticies.data(), sizeof(Vertex), verticies.size());
+	VB = new VertexBuffer(vertices.data(), sizeof(Vertex), vertices.size());
 	CB = new ColourBuffer();
 	
 
@@ -58,5 +58,5 @@ void SRTTriangle::Render()
 	VB->Set(type);
 	VS->Set();
 	PS->Set();
-	DVC->Draw(verticies.size(), 0);
+	DVC->Draw(vertices.size(), 0);
 }

@@ -8,8 +8,8 @@ private:
 	ID3D11InputLayout* input_layout;
 
 public:
-	VertexShader(LPCWSTR file_loc, DWORD flags);
-	// 매개 변수로 문자열과 셰이더 설정에 필요한 플래그를 받는다
+	VertexShader(LPCWSTR file_loc, UINT type = 0, DWORD flags = D3DCOMPILE_ENABLE_STRICTNESS | D3DCOMPILE_DEBUG);
+	
 	~VertexShader();
 
 	void Release();

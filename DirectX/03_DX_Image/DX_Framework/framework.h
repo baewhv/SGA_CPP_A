@@ -43,6 +43,7 @@
 #include <memory.h>
 #include <tchar.h>
 #include <vector>
+#include <string>
 #define _USE_MATH_DEFINES // math.h에 정의된 몇몇 상수를 이용하기 위해
 // 반드시 math.h를 포함하기 전에 선언해둬야 하는 키워드
 #include <math.h>
@@ -54,6 +55,15 @@
 
 #pragma comment(lib, "d3d11.lib")
 #pragma comment(lib, "d3dcompiler.lib")
+
+//directXTex 사용
+#pragma comment(lib, "dxguid.lib")
+#include "../DirectXTex/DirectXTex.h"
+
+//ImGui
+#include"../ImGui/imgui.h"
+#include"../ImGui/imgui_impl_dx11.h"
+#include"../ImGui/imgui_impl_win32.h"
 
 using namespace std;
 using namespace DirectX;
@@ -78,6 +88,7 @@ typedef XMMATRIX Matrix;
 
 
 
+
 // Buffer Header
 #include"Framework/Buffer/VertexBuffer.h"
 #include"Framework/Buffer/ConstBuffer.h"
@@ -93,6 +104,7 @@ typedef XMMATRIX Matrix;
 
 // Framework Header
 #include"Framework/System/Device.h"
+#include"Framework/System/MouseManager.h"
 
 // Object Header 
 #include"Object/Shape/Vertex.h"
@@ -100,14 +112,21 @@ typedef XMMATRIX Matrix;
 // Shape Header
 #include"Object/Shape/Shape.h"
 #include"Object/Shape/SRTTriangle.h"
+#include"Object/Shape/RectUV.h"
 
 // Transfomr Header
-#include"Object/Transform/NewTriangle.h"
+#include"Object/Transform/TransformList.h"
+
+
 
 // Scenes Header
 #include"Scenes/Scene.h"
 //#include"Scenes/TutorialScene.h"
 #include"Scenes/SRTScene.h"
+#include"Scenes/ImageScene.h"
+
+
+
 
 // Program Header
 #include"Program/Program.h"

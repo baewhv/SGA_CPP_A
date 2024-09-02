@@ -13,6 +13,9 @@ private:
 	NewTriangle* spinTriangle;
 	NewTriangle* bumpTriangle;
 	NewTriangle* twinkleTriangle;
+	RectUV* image;
+	ID3D11ShaderResourceView* srv;
+
 public:
 	SRTScene();
 	~SRTScene();

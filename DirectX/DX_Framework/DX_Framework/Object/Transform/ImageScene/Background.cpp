@@ -40,4 +40,7 @@ void Background::Render()
 {
 	BG[0]->Render();
 	BG[1]->Render();
+
+	ImGui::SliderFloat2("bg[0]", (float*)&(BG[0]->pos), -WIN_WIDTH, WIN_WIDTH * 2);
+	ImGui::SliderFloat2("bg[1]", (float*)&(BG[1]->pos), -WIN_WIDTH, WIN_WIDTH * 2);
 }

@@ -17,6 +17,23 @@ struct Vertex
 	}
 };
 
+struct VertexUV
+{
+	Float3 position;
+	Float2 uv;
+
+	VertexUV()
+	{
+		position = Float3(0, 0, 0);
+		uv = Float2(0, 0);
+	}
+	VertexUV(float x, float y, float u, float v)
+	{
+		position = Float3(x, y, 0);
+		uv = Float2(u, v);
+	}
+};
+
 static float ratio_pos_x(int pos_x)
 {
 	float ratio = ((float)pos_x - WIN_CENTER_X) / (float)WIN_CENTER_X;

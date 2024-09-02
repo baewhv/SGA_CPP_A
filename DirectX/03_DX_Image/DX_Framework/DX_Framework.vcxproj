@@ -171,12 +171,18 @@
     <ClInclude Include="Framework\Shader\PixelShader.h" />
     <ClInclude Include="Framework\Shader\VertexShader.h" />
     <ClInclude Include="Framework\System\Device.h" />
+    <ClInclude Include="Framework\System\MouseManager.h" />
+    <ClInclude Include="Object\Shape\RectUV.h" />
     <ClInclude Include="Object\Shape\Shape.h" />
     <ClInclude Include="Object\Shape\SRTTriangle.h" />
     <ClInclude Include="Object\Shape\Vertex.h" />
+    <ClInclude Include="Object\Transform\ImageScene\Background.h" />
     <ClInclude Include="Object\Transform\NewTriangle.h" />
+    <ClInclude Include="Object\Transform\NewUV.h" />
+    <ClInclude Include="Object\Transform\TransformList.h" />
     <ClInclude Include="Program\Program.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="Scenes\ImageScene.h" />
     <ClInclude Include="Scenes\Scene.h" />
     <ClInclude Include="Scenes\SRTScene.h" />
     <ClInclude Include="targetver.h" />
@@ -196,10 +202,15 @@
     <ClCompile Include="Framework\Shader\PixelShader.cpp" />
     <ClCompile Include="Framework\Shader\VertexShader.cpp" />
     <ClCompile Include="Framework\System\Device.cpp" />
+    <ClCompile Include="Framework\System\MouseManager.cpp" />
+    <ClCompile Include="Object\Shape\RectUV.cpp" />
     <ClCompile Include="Object\Shape\Shape.cpp" />
     <ClCompile Include="Object\Shape\SRTTriangle.cpp" />
+    <ClCompile Include="Object\Transform\ImageScene\Background.cpp" />
     <ClCompile Include="Object\Transform\NewTriangle.cpp" />
+    <ClCompile Include="Object\Transform\NewUV.cpp" />
     <ClCompile Include="Program\Program.cpp" />
+    <ClCompile Include="Scenes\ImageScene.cpp" />
     <ClCompile Include="Scenes\SRTScene.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -216,10 +227,29 @@
       <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">PS</EntryPointName>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
     </FxCompile>
+    <FxCompile Include="Shader\PixelShader\PixelUV.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">PS</EntryPointName>
+    </FxCompile>
     <FxCompile Include="Shader\VertexShader\VertexShader.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
     </FxCompile>
+    <FxCompile Include="Shader\VertexShader\VertexUV.hlsl">
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">VS</EntryPointName>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DirectXTex\DirectXTex_Desktop_2022.vcxproj">
+      <Project>{371b9fa9-4c90-4ac6-a123-aced756d6c77}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ImGui\ImGui.vcxproj">
+      <Project>{ce64d23d-97a4-4f22-8179-97ce18f30c01}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

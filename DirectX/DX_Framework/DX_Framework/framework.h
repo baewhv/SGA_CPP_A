@@ -60,6 +60,11 @@
 #pragma comment(lib, "dxguid.lib")
 #include "../DirectXTex/DirectXTex.h"
 
+//ImGui
+#include"../ImGui/imgui.h"
+#include"../ImGui/imgui_impl_dx11.h"
+#include"../ImGui/imgui_impl_win32.h"
+
 using namespace std;
 using namespace DirectX;
 // DX 쪽의 클래스들은 상당수 DirectX라는 네임스페이스 안에 있음

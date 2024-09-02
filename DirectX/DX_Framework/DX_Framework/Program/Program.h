@@ -18,6 +18,9 @@ private:
 	void CreateSamplerState();
 	void CreateBlendState();
 	void CreateRasterizerState();
+	ImGuiIO io;
+	float f = 0.0f;
+	int counter = 0;
 
 public:
 	Program();

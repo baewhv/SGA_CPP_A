@@ -44,6 +44,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
 	MSG msg = {};
 	Program program;
+	//MouseManager::Get()->SetMousePos(Float2(0.0f,0.0f));
 	DWORD time_stamp = timeGetTime();
 	DWORD delta_time = 0;
 	// 기본 메시지 루프입니다:
@@ -131,6 +132,13 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	return TRUE;
 }
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler
+(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+//마우스 입력 시 발생하는 윈도우 메세지를 받아 IMGUI쪽으로 보내는 함수.
+//기본적으로 IMGUI라이브러리쪽에 정의가 되어있지만
+//헤더쪽에는 선언되어있지 않음.
+//여기서 extern 함수를 선언에 다른 파일에서 이 함수의 선언을 찾아 접근.
+
 
 //
 //  함수: WndProc(HWND, UINT, WPARAM, LPARAM)
@@ -144,6 +152,9 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 //
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+	if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam))
+		return true;
+
 	switch (message)
 	{
 	case WM_COMMAND:
@@ -174,6 +185,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
+	case WM_MOUSEMOVE:
+	{
+		MouseManager::Get()->SetMousePos(Float2(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)));
+	}
 	default:
 		return DefWindowProc(hWnd, message, wParam, lParam);
 	}

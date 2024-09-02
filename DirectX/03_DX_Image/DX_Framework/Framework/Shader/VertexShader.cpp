@@ -1,15 +1,11 @@
 #include "framework.h"
-// 미리 컴파일된 헤더에 해당 헤더를 미리 등록해뒀다면
-// 이후 코드 파일을 자동 생성했을 때 알아서 미리 컴파일된 헤더가 포함됨
 
-VertexShader::VertexShader(LPCWSTR file_loc, DWORD flags)
+VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
 {
     ID3DBlob* vertexBlob;
 
     D3DCompileFromFile(file_loc, nullptr, nullptr, "VS",
         "vs_5_0", flags, 0, &vertexBlob, nullptr);
-    // 기존에 직접 주소를 입력했던 것과는 달리,
-    // 이제는 매개변수를 통해 셰이더 파일의 위치를 직접 입력받는다
 
     Device::Get()->GetDevice()->CreateVertexShader(vertexBlob->GetBufferPointer(),
         vertexBlob->GetBufferSize(), nullptr, &VS);
@@ -57,13 +53,43 @@ VertexShader::VertexShader(LPCWSTR file_loc, DWORD flags)
         // 정점 셰이더에 입력된다는 것을 시스템에 알리는 것이 layouts의 역할
     };
 
-    UINT layoutSize = ARRAYSIZE(layouts);
+    D3D11_INPUT_ELEMENT_DESC layouts_UV[] = 
+    {
+        {"POSITION",
+        0,
+        DXGI_FORMAT_R32G32B32_FLOAT,
+        0,
+        0,
+        D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"UV", 0, DXGI_FORMAT_R32G32_FLOAT, //UV는 데이터가 2개만 들어감
+        0, 12,
+        D3D11_INPUT_PER_VERTEX_DATA, 0}
+    };
+
+    //UINT layoutSize = ARRAYSIZE(layouts);
     // 그렇게 규격을 지정한 layouts의 총 용량을 계산
     // 바로 밑의 CreateInputLayout 함수에서 layouts의 총 용량을 직접 계산하지 못하기 때문에,
     // 우리가 미리 계산해서 알려줄 필요가 있기 때문
 
-    Device::Get()->GetDevice()->CreateInputLayout(layouts, layoutSize, vertexBlob->GetBufferPointer(),
-        vertexBlob->GetBufferSize(), &input_layout);
+    UINT layoutSize;
+   //어떤 꼭지점을 사용하느냐에 따라 용량이 달라진다.
+    //지금부터는 새 셰이더를 사용하므로 switch문을 이용해 용량을 계산한다.
+    switch (type)
+    {
+    case 0:
+        layoutSize = ARRAYSIZE(layouts);
+        Device::Get()->GetDevice()->CreateInputLayout(layouts, layoutSize, vertexBlob->GetBufferPointer(),
+            vertexBlob->GetBufferSize(), &input_layout);
+        break;
+    case 1:
+        layoutSize = ARRAYSIZE(layouts_UV);
+        Device::Get()->GetDevice()->CreateInputLayout(layouts_UV, layoutSize, vertexBlob->GetBufferPointer(),
+            vertexBlob->GetBufferSize(), &input_layout);
+        break;
+    defaut:
+        break;
+    }
+    
     vertexBlob->Release();
 }
 
@@ -78,8 +104,8 @@ void VertexShader::Release()
     input_layout->Release();
 }
 
-
 void VertexShader::Set()
+//이 VS를 출력하는데 사용하라고 관련 함수들을 호출하는 함수.
 {
     DVC->IASetInputLayout(input_layout);
     DVC->VSSetShader(VS, nullptr, 0);

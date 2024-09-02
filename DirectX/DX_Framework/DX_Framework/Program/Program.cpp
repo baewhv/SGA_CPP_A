@@ -18,6 +18,7 @@ Program::~Program()
 void Program::Update()
 {
 	scene->Update();
+	
 }
 
 void Program::Render()
@@ -26,7 +27,28 @@ void Program::Render()
 	// 원래는 프로그램에서 Render 함수가 호출되었을 때 이뤄져야 하지만
 	// 지금 당장은 Scene을 한 번에 하나만 다루기 때문에
 	// 그리고 Scene 내부에서 또 화면 초기화를 하기 때문에 여기서는 생략
+
+	ImGui_ImplDX11_NewFrame();
+	ImGui_ImplWin32_NewFrame();
+	ImGui::NewFrame();
+	ImGui::Begin("Hello, world!");
+	ImGui::Text("This is some useful text.");               // Display some text (you can use a format strings too)
+
+	ImGui::SliderFloat("float", &f, 0.0f, 1.0f);            // Edit 1 float using a slider from 0.0f to 1.0f
+
+	if (ImGui::Button("Button"))                            // Buttons return true when clicked (most widgets return true when edited/activated)
+		counter++;
+	ImGui::SameLine();
+	ImGui::Text("counter = %d", counter);
+	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io.Framerate, io.Framerate);
+
+
+	ImGui::End();
 	scene->Render();
+
+	ImGui::Render();
+	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+	
 	Device::Get()->Present();
 
 }
@@ -39,6 +61,14 @@ void Program::Create()
 	CreateSamplerState();
 	CreateBlendState();
 	CreateRasterizerState();
+
+	ImGui::CreateContext();
+	io = ImGui::GetIO(); (void)io;
+	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+	io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
+	ImGui::StyleColorsDark();
+	ImGui_ImplWin32_Init(hWnd);
+	ImGui_ImplDX11_Init(DEVICE, DVC);
 }
 
 void Program::Delete()
