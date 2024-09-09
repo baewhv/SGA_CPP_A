@@ -1,5 +1,7 @@
 #include "framework.h"
 
+unordered_map<wstring, VertexShader*> VertexShader::shader_data;
+
 VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
 {
     ID3DBlob* vertexBlob;
@@ -65,6 +67,15 @@ VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
         0, 12,
         D3D11_INPUT_PER_VERTEX_DATA, 0}
     };
+    D3D11_INPUT_ELEMENT_DESC layouts_pos[] =
+    {
+        {"POSITION",
+        0,
+        DXGI_FORMAT_R32G32B32_FLOAT,
+        0,
+        0,
+        D3D11_INPUT_PER_VERTEX_DATA, 0}
+    };
 
     //UINT layoutSize = ARRAYSIZE(layouts);
     // 그렇게 규격을 지정한 layouts의 총 용량을 계산
@@ -86,6 +97,12 @@ VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
         Device::Get()->GetDevice()->CreateInputLayout(layouts_UV, layoutSize, vertexBlob->GetBufferPointer(),
             vertexBlob->GetBufferSize(), &input_layout);
         break;
+    case 2: //선 만을 출력하기 위한 꼭지점.
+        layoutSize = ARRAYSIZE(layouts_pos);
+        Device::Get()->GetDevice()->CreateInputLayout(layouts_pos, layoutSize, vertexBlob->GetBufferPointer(),
+            vertexBlob->GetBufferSize(), &input_layout);
+        break;
+
     defaut:
         break;
     }
@@ -96,6 +113,30 @@ VertexShader::VertexShader(LPCWSTR file_loc, UINT type ,DWORD flags)
 VertexShader::~VertexShader()
 {
     Release();
+}
+
+VertexShader* VertexShader::GetInstance(wstring file_loc, UINT type)
+{
+    //같은 셰이더를 계속 사용하는것을 방지하기 위해 map형태로 관리.
+    //이미 만든 셰이더는 다시 불러옴.
+    if (shader_data.count(file_loc) > 0)
+    {
+        return shader_data[file_loc];
+    }
+    VertexShader* instance = new VertexShader(file_loc.c_str(), type);
+
+    shader_data[file_loc] = instance;
+    //새로 추가.
+
+    return instance;
+}
+
+void VertexShader::Delete()
+{
+    for (auto s : shader_data)
+    {
+        delete s.second;
+    }
 }
 
 void VertexShader::Release()

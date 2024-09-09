@@ -2,13 +2,22 @@
 
 Program::Program()
 {
+
+	ImGui::SetCurrentContext(ImGui::CreateContext());
+	io = &ImGui::GetIO();
+	io->ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+	io->ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
+	ImGui::StyleColorsDark();
+	ImGui_ImplWin32_Init(hWnd);
+	ImGui_ImplDX11_Init(DEVICE, DVC);
+
 	Create();
-	scene = new ImageScene();
-	// 바로 이 부분을 통해 프로그램이 어떤 Scene을 사용할 것인지를 설정
-	// DX를 다루는 초반 구간에서는 Scene을 많아봐야 하나만 사용할 것이므로
-	// 그 Scene을 여기서 설정하고, 나중에 필요하면 기존 Scene은 놔둔 채
-	// 새로운 Scene을 여기에 등록해서 사용하는 식으로 프로그램을 구성할 예정
+	scene = new CollisionScene();
 }
+// 바로 이 부분을 통해 프로그램이 어떤 Scene을 사용할 것인지를 설정
+// DX를 다루는 초반 구간에서는 Scene을 많아봐야 하나만 사용할 것이므로
+// 그 Scene을 여기서 설정하고, 나중에 필요하면 기존 Scene은 놔둔 채
+// 새로운 Scene을 여기에 등록해서 사용하는 식으로 프로그램을 구성할 예정
 
 Program::~Program()
 {
@@ -18,7 +27,7 @@ Program::~Program()
 void Program::Update()
 {
 	scene->Update();
-	
+
 }
 
 void Program::Render()
@@ -28,27 +37,46 @@ void Program::Render()
 	// 지금 당장은 Scene을 한 번에 하나만 다루기 때문에
 	// 그리고 Scene 내부에서 또 화면 초기화를 하기 때문에 여기서는 생략
 
+
 	ImGui_ImplDX11_NewFrame();
 	ImGui_ImplWin32_NewFrame();
 	ImGui::NewFrame();
-	ImGui::Begin("Hello, world!");
-	ImGui::Text("This is some useful text.");               // Display some text (you can use a format strings too)
+	if (show_demo_window)
+		ImGui::ShowDemoWindow(&show_demo_window);
 
-	ImGui::SliderFloat("float", &f, 0.0f, 1.0f);            // Edit 1 float using a slider from 0.0f to 1.0f
+	{
+		ImGui::Begin("Hello, world!");
+		ImGui::Text("This is some useful text.");               // Display some text (you can use a format strings too)
+		ImGui::Checkbox("Demo Window", &show_demo_window);      // Edit bools storing our window open/close state
+		ImGui::Checkbox("Another Window", &show_another_window);
 
-	if (ImGui::Button("Button"))                            // Buttons return true when clicked (most widgets return true when edited/activated)
-		counter++;
-	ImGui::SameLine();
-	ImGui::Text("counter = %d", counter);
-	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io.Framerate, io.Framerate);
+		ImGui::SliderFloat("float", &f, 0.0f, 1.0f);            // Edit 1 float using a slider from 0.0f to 1.0f
 
+		if (ImGui::Button("Button"))                            // Buttons return true when clicked (most widgets return true when edited/activated)
+			counter++;
+		ImGui::SameLine();
+		ImGui::Text("counter = %d", counter);
+		ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
+		ImGui::End();
+	}
 
-	ImGui::End();
+	if (show_another_window)
+	{
+		ImGui::Begin("Another Window", &show_another_window);   // Pass a pointer to our bool variable (the window will have a closing button that will clear the bool when clicked)
+		ImGui::Text("Hello from another window!");
+		if (ImGui::Button("Close Me"))
+			show_another_window = false;
+		ImGui::End();
+	}
+
+	
 	scene->Render();
+	scene->PostRender();
 
 	ImGui::Render();
-	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 	
+	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+
 	Device::Get()->Present();
 
 }
@@ -61,14 +89,6 @@ void Program::Create()
 	CreateSamplerState();
 	CreateBlendState();
 	CreateRasterizerState();
-
-	ImGui::CreateContext();
-	io = ImGui::GetIO(); (void)io;
-	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
-	io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
-	ImGui::StyleColorsDark();
-	ImGui_ImplWin32_Init(hWnd);
-	ImGui_ImplDX11_Init(DEVICE, DVC);
 }
 
 void Program::Delete()
@@ -143,5 +163,5 @@ void Program::CreateRasterizerState()
 	DEVICE->CreateRasterizerState(&desc, &rasterizerState);
 
 	DVC->RSSetState(rasterizerState);
-}	
+}
 

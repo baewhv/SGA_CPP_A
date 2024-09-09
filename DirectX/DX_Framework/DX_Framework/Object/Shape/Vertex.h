@@ -34,16 +34,27 @@ struct VertexUV
 	}
 };
 
-static float ratio_pos_x(int pos_x)
+struct VertexPos 
+	//충돌판정을 체크하기 위한 좌표값.
 {
-	float ratio = ((float)pos_x - WIN_CENTER_X) / (float)WIN_CENTER_X;
+	Float3 position;
 
-	return ratio;
-}
+	VertexPos(float x = 0, float y = 0)
+	{
+		position = Float3(x, y, 0);
+	}
+};
 
-static float ratio_pos_y(int pos_y)
-{
-	float ratio = -((float)pos_y - WIN_CENTER_Y) / (float)WIN_CENTER_Y;
-
-	return ratio;
-}
+//static float ratio_pos_x(int pos_x)
+//{
+//	float ratio = ((float)pos_x - WIN_CENTER_X) / (float)WIN_CENTER_X;
+//
+//	return ratio;
+//}
+//
+//static float ratio_pos_y(int pos_y)
+//{
+//	float ratio = -((float)pos_y - WIN_CENTER_Y) / (float)WIN_CENTER_Y;
+//
+//	return ratio;
+//}

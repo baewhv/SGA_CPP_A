@@ -12,6 +12,7 @@ public:
 
 	virtual void Update() = 0;
 	virtual void Render() = 0;
+	virtual void PostRender() = 0;
 };
 // Scene : 사전적인 의미로 따지면 "장면"이란 뜻
 // 게임 프로그래밍에서는 "최소 하나의 게임 진행이 이뤄지는 공간"이라는 의미로 사용됨

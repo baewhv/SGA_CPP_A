@@ -1,5 +1,8 @@
 #include "framework.h"
 
+unordered_map<wstring, PixelShader*> PixelShader::shader_data;
+
+
 PixelShader::PixelShader(LPCWSTR file_loc, DWORD flags)
 {
     ID3DBlob* pixelBlob;
@@ -15,6 +18,24 @@ PixelShader::PixelShader(LPCWSTR file_loc, DWORD flags)
 PixelShader::~PixelShader()
 {
 	Release();
+}
+
+PixelShader* PixelShader::GetInstance(wstring file_loc)
+{
+    if (shader_data.count(file_loc) > 0)
+    {
+        return shader_data[file_loc];
+    }
+    PixelShader* instance = new PixelShader(file_loc.c_str());
+
+    shader_data[file_loc] = instance;
+    //새로 추가.
+
+    return instance;
+}
+
+void PixelShader::Delete()
+{
 }
 
 void PixelShader::Release()

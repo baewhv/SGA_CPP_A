@@ -7,10 +7,15 @@ private:
 	ID3D11VertexShader* VS;
 	ID3D11InputLayout* input_layout;
 
+	static unordered_map<wstring, VertexShader*> shader_data;
+
 public:
 	VertexShader(LPCWSTR file_loc, UINT type = 0, DWORD flags = D3DCOMPILE_ENABLE_STRICTNESS | D3DCOMPILE_DEBUG);
 	
 	~VertexShader();
+
+	static VertexShader* GetInstance(wstring file_loc, UINT type);
+	static void Delete();
 
 	void Release();
 	ID3D11InputLayout* GetInputLayout() { return input_layout; }

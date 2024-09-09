@@ -48,6 +48,8 @@
 // 반드시 math.h를 포함하기 전에 선언해둬야 하는 키워드
 #include <math.h>
 
+#include <unordered_map>
+
 // DirectX 11을 이용하기 위한 라이브러리
 #include <d3d11.h>
 #include <d3dcompiler.h>
@@ -109,6 +111,11 @@ typedef XMMATRIX Matrix;
 // Object Header 
 #include"Object/Shape/Vertex.h"
 
+// Collision Header
+#include"Framework/Collision/Collider.h"
+#include"Framework/Collision/RectCollider.h"
+#include"Framework/Collision/CircleCollider.h"
+
 // Shape Header
 #include"Object/Shape/Shape.h"
 #include"Object/Shape/SRTTriangle.h"
@@ -118,12 +125,8 @@ typedef XMMATRIX Matrix;
 #include"Object/Transform/TransformList.h"
 
 
-
 // Scenes Header
-#include"Scenes/Scene.h"
-//#include"Scenes/TutorialScene.h"
-#include"Scenes/SRTScene.h"
-#include"Scenes/ImageScene.h"
+#include"Scenes/SceneList.h"
 
 
 
